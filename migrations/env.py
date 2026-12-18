@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from shop_assistant.core.config import get_settings
 from shop_assistant.db.base import Base
-from shop_assistant.models import Store
+from shop_assistant import models  # noqa: F401
 
 config = context.config
 

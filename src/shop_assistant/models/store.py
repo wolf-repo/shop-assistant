@@ -5,7 +5,7 @@ from sqlalchemy import Boolean, DateTime, String, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from shop_assistant.db.base import Base
-
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 class Store(Base):
     __tablename__ = "stores"
@@ -44,4 +44,10 @@ class Store(Base):
         nullable=False,
         server_default=func.now(),
         onupdate=func.now(),
+    )
+
+    products: Mapped[list["Product"]] = relationship(
+        back_populates="store",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
     )
