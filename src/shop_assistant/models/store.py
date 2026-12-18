@@ -2,7 +2,6 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, String, Uuid, func
-from sqlalchemy.orm import Mapped, mapped_column
 
 from shop_assistant.db.base import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
